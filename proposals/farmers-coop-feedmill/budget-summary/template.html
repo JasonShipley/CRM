@@ -1,0 +1,125 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Budget Summary</title>
+<style>
+@page { size: Letter; margin: 1.05in 0.45in 0.6in 0.45in; }
+body { font-family: Arial, Helvetica, sans-serif; font-size: 8.6pt; color: #222; line-height: 1.38; margin: 0; }
+h2 { background: #1a1a1a; color: #fff; font-size: 9.5pt; margin: 14px 0 8px; padding: 6px 10px; border-left: 5px solid #f2731a; text-transform: uppercase; page-break-after: avoid; }
+h3 { font-size: 9pt; margin: 10px 0 4px; page-break-after: avoid; }
+p { margin: 4px 0 6px; }
+.box { background: #f3f3f3; padding: 10px 12px; display: flex; gap: 18px; margin-bottom: 8px; }
+.box div { flex: 1; font-size: 8pt; }
+.lbl { font-size: 6.5pt; color: #666; font-weight: bold; text-transform: uppercase; letter-spacing: .4px; margin-bottom: 3px; }
+table { width: 100%; border-collapse: collapse; margin: 4px 0 8px; }
+th { font-size: 6.8pt; color: #555; text-transform: uppercase; text-align: left; border-bottom: 1.5px solid #333; padding: 5px 6px; }
+td { border-bottom: 1px solid #ddd; padding: 5px 6px; vertical-align: top; }
+tr { page-break-inside: avoid; }
+td.n, th.n { text-align: right; white-space: nowrap; }
+tr.tot td { border-top: 1.5px solid #333; border-bottom: none; font-weight: bold; background: #fafafa; }
+tr.big td { font-size: 9.5pt; color: #111; }
+ul { margin: 3px 0 6px; padding-left: 16px; } li { margin: 1.5px 0; }
+.cards { display: flex; gap: 10px; margin: 8px 0; }
+.card { flex: 1; border: 1px solid #ccc; border-top: 3px solid #f2731a; padding: 8px 10px; }
+.card .t { font-weight: bold; font-size: 9.5pt; color: #111; }
+.card .v { font-size: 13pt; font-weight: bold; color: #f2731a; margin: 4px 0 2px; }
+.card .s { font-size: 7.6pt; color: #555; }
+.two { display: flex; gap: 18px; } .two > div { flex: 1; }
+.note { font-size: 7.6pt; color: #555; }
+.keep { page-break-inside: avoid; }
+</style></head><body>
+
+<h2>Budget summary</h2>
+<div class="box">
+  <div><div class="lbl">Prepared for</div>Farmers Cooperative<br>Attn: Matt Crabtree, CEO<br>2105 Industrial Park Rd<br>Van Buren, Arkansas 72956</div>
+  <div><div class="lbl">Project</div>New Van Buren feed mill to replace the Sallisaw mill: sweet and textured feed, pellets, cubes, creep and layer pellets; bagged and bulk</div>
+  <div><div class="lbl">Reference</div>MCE-B-2611-FCO-FM-R0<br>November 30, 2026<br>Budgetary, for planning and board review<br>Firm price issued at the end of FEED</div>
+</div>
+<p>Matt, here are the budget numbers for the new mill at the size you described, along with what it takes to build it with two pellet lines. There are three ways to build it:</p>
+
+<div class="cards">
+  <div class="card"><div class="t">Option 1: One pellet line</div><div class="v">{{T1M}}</div><div class="s">MCE equipment and services<br>7–10 TPH pellets, 20,000–25,000 TPY on one shift</div></div>
+  <div class="card"><div class="t">Option 2: Two pellet lines</div><div class="v">{{T2M}}</div><div class="s">MCE equipment and services<br>14–20 TPH pellets, about 30,000 TPY on one shift, 60,000 on two</div></div>
+  <div class="card"><div class="t">Option 3: Phased</div><div class="v">{{P1M}} + {{L2M}}</div><div class="s">One line now, built ready for line 2<br>Line 2 added later at today's prices</div></div>
+</div>
+<p>The full installed cost of the project, including the building, concrete, installation and electrical by others, is in Section 4.</p>
+
+<h2>1. Design basis</h2>
+<table>
+<tr><th>Item</th><th>One line</th><th>Two lines</th></tr>
+<tr><td>Products</td><td colspan=2>Sweet and textured feed (about 8,000 TPY today); pellets, cubes, creep and layer pellets; about 20 rations, none medicated</td></tr>
+<tr><td>Pelleting</td><td>One CPM Century pellet mill, 125 HP, 7–10 TPH</td><td>Two CPM Century pellet mills, 125 HP each, 14–20 TPH</td></tr>
+<tr><td>Annual capacity</td><td>20,000–25,000 TPY on one shift</td><td>About 30,000 TPY on one shift, about 60,000 on two</td></tr>
+<tr><td>Batching</td><td>4-ton paddle mixer, 15–20 TPH, micro ingredient system, molasses addition</td><td>Mixer upsized to 6 ton for two-line throughput</td></tr>
+<tr><td>Sweet feed</td><td colspan=2>High-speed molasses blender; sweet feed bypasses the pellet mill to bagging</td></tr>
+<tr><td>Storage</td><td>8 hopper bins (6 ingredients, 2 whole grains), about 3–4 days at peak, plus flat storage shared with the tub plant</td><td>10 hopper bins</td></tr>
+<tr><td>Bulk loadout</td><td>4 bins of about 35 tons on a drive-through structure, over the existing truck scale</td><td>6 bins</td></tr>
+<tr><td>Bagging</td><td colspan=2>One automatic 50 lb bagging line with robotic palletizer and stretch wrapper</td></tr>
+<tr><td>Steam</td><td>40 BHP steam generator (about 1,380 lb/hr)</td><td>Two 40 BHP units (about 2,760 lb/hr), enough for both lines and the tub plant</td></tr>
+<tr><td>Textured grains</td><td colspan=2>Your existing roller mill is reused; MCE adds the storage and conveying to it</td></tr>
+</table>
+
+<h2>2. MCE equipment and services by area</h2>
+<table class="keep">
+<tr><th>Area</th><th class="n">Option 1: One line</th><th class="n">Option 2: Two lines</th></tr>
+{{ROWS}}
+<tr class="tot big"><td>Total, MCE scope</td><td class="n">{{T1}}</td><td class="n">{{T2}}</td></tr>
+</table>
+<p class="note">Prices are in US dollars, FOB the MCE shop, and exclude sales tax, freight and installation. MCE start-up services and operator training are included.</p>
+
+<h3>What is in each area</h3>
+<div class="two"><div>
+<ul>
+<li><b>Receiving and storage:</b> drive-over truck pit, receiving leg, scalper and magnet, distributor, hopper bins with level indicators and unload screws, flat storage reclaim hopper, tie-in to the existing roller mill</li>
+<li><b>Grinding:</b> MCE XM-2220 hammer mill (75 HP) with surge bin, feeder, air assist and filter; a second grinding line with two pellet lines</li>
+<li><b>Batching and mixing:</b> overhead batching bins and structure, feeder screws, major and minor scales, 12-bin micro ingredient system, paddle mixer with surge and drag, molasses addition, high-speed sweet feed blender, mixed feed leg and diverter</li>
+<li><b>Pelleting and steam:</b> pellet mill surge bin, CPM Century pellet mill with feeder, force feeder and stainless conditioner, 125 HP motor, steam generator package, steam piping to the conditioner</li>
+</ul></div><div>
+<ul>
+<li><b>Cooling, screening and loadout:</b> hot pellet belt and gentle-handling jump leg, MCE counterflow cooler with fan, cyclone and airlock, enclosed drag, pellet screener with fines return, loadout leg and distributor, bulk loadout bins, galvanized drive-through loadout structure, loadout spouts</li>
+<li><b>Bagging:</b> bagging surge bins, net-weigh scale, automatic bag placer, sewer, kicker and flattener, robotic palletizer, stretch wrapper</li>
+<li><b>Dust control:</b> central dust collection for the pit, legs, bins, scales and mixer</li>
+<li><b>Controls:</b> MCC, PLC and operator screens, batching and recipe software, soft starters and drives</li>
+<li><b>Engineering and start-up:</b> detailed engineering, fabrication drawings, MCE start-up and operator training</li>
+</ul></div></div>
+
+<h2>3. Phased option: one line now, ready for line 2</h2>
+<table class="keep">
+<tr><th>Phase</th><th>Scope</th><th class="n">MCE budget</th></tr>
+<tr><td><b>Phase 1</b></td><td>Option 1 (one line), plus provisions for line 2: space and structure in the layout, steam feedwater and header sized for two units, conveying sized for two lines, controls with room to expand ({{PROV}})</td><td class="n">{{P1}}</td></tr>
+<tr><td><b>Phase 2</b></td><td>Line 2 added later: second pellet mill, cooler line, screener, grinding line and steam unit, plus 2 storage bins and 2 loadout bins, at today's prices</td><td class="n">{{L2}}</td></tr>
+</table>
+<p class="note">Phase 2 is re-priced when you order it. Building the provisions into Phase 1 lets line 2 go in with little downtime and no rework.</p>
+
+<h2>4. Total installed project budget</h2>
+<p>To help with board planning, this section adds the work typically done by others to the MCE scope. <b>The by-others figures are MCE planning allowances, not quotes.</b> They will be refined during FEED and with your contractors.</p>
+<div class="two"><div>
+<h3>Option 1: One line, by others</h3>
+<table><tr><th>Item</th><th class="n">Low</th><th class="n">High</th></tr>{{OWN1}}
+<tr class="tot"><td>Subtotal, by others</td><td class="n">{{O1L}}</td><td class="n">{{O1H}}</td></tr></table>
+</div><div>
+<h3>Option 2: Two lines, by others</h3>
+<table><tr><th>Item</th><th class="n">Low</th><th class="n">High</th></tr>{{OWN2}}
+<tr class="tot"><td>Subtotal, by others</td><td class="n">{{O2L}}</td><td class="n">{{O2H}}</td></tr></table>
+</div></div>
+
+<table class="keep">
+<tr><th>Total installed project, including 10% contingency</th><th class="n">Low</th><th class="n">High</th></tr>
+<tr class="big"><td><b>Option 1: One pellet line</b></td><td class="n"><b>{{I1L}}</b></td><td class="n"><b>{{I1H}}</b></td></tr>
+<tr class="big"><td><b>Option 2: Two pellet lines</b></td><td class="n"><b>{{I2L}}</b></td><td class="n"><b>{{I2H}}</b></td></tr>
+<tr class="big"><td><b>Option 3: Phase 1 (one line, ready for line 2)</b></td><td class="n"><b>{{IPL}}</b></td><td class="n"><b>{{IPH}}</b></td></tr>
+</table>
+<p class="note">The tub plant (proposal MCE-Q-2610-FCO-R1, $1,758,850 for equipment, engineering and start-up) is separate and in addition to these figures. The tub plant shares receiving, flat storage, molasses and steam with the mill.</p>
+
+<h2>5. Basis and next steps</h2>
+<ul>
+<li><b>Budgetary accuracy:</b> about ±15–20%. Equipment pricing is based on current and recent vendor quotes, escalated for inflation and for steel, which is now about $1.20/lb, up from $0.55–0.60/lb earlier this year.</li>
+<li><b>Validity:</b> prices are valid for 30 days. Steel and motor pricing are subject to adjustment after that.</li>
+<li><b>Payment terms:</b> MCE standard terms are 50% down with order, 30% before shipment, balance net 10.</li>
+<li><b>Next step:</b> FEED Agreement MCE-FEED-2611-FCO-R0.
+  <ul>
+  <li>Part A, the Site Scan and 3D Site Model ($17,950), places the mill and the tub plant on the selected site.</li>
+  <li>Part C, the Feed Mill Design FEED ($46,950), produces the final layout, specifications and a firm price for the option you choose.</li>
+  <li>Both fees are credited toward the plant order.</li>
+  </ul></li>
+</ul>
+<p style="margin-top:12px"><b>Jason Shipley</b>, President, Midwest Custom Engineering, Inc. · jason@usemce.com · 772-200-4060 · cell 620-200-9109</p>
+</body></html>
