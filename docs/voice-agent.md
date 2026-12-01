@@ -17,26 +17,30 @@ The `inputs` and `job` parameters are strings, each holding a JSON object.
 `voice.js`'s `asObject()` parses either form.
 
 - **Voice:** "Danny – Calm, Clear & Helpful", `W93ubvztnBbrUnasPBDG`.
-- **Agent:** "MCE Quote Assistant". Its ID goes in `deploy/.env` as `ELEVENLABS_AGENT_ID`.
+- **Agent:** "MCE Quote Assistant", `agent_9401m7taz1e4emns80ry79sy04xb`. The ID goes
+  in `deploy/.env` as `ELEVENLABS_AGENT_ID`.
+- **Language:** `en`. The first message and the prompt are the ones below.
+- **Model:** `gemini-3.5-flash`, `temperature` 0, the four tools above, `timezone`
+  America/Chicago.
+- **Dynamic variable defaults:** `user_name` "there", `user_role` "dealer",
+  `dealership` "a test dealership". The app sends the real values at session start
+  (`/api/voice/session`); the defaults only apply where nothing is sent, such as the
+  test link. The default role is "dealer" so that a session without a role gets the
+  stricter rules.
+- **Test link:** https://elevenlabs.io/app/talk-to?agent_id=agent_9401m7taz1e4emns80ry79sy04xb
+  The client tools only run inside the app, so the real test is the mic button.
+
+| Test | ID |
+|---|---|
+| Dealer asks for MCE cost and is refused | `test_5001m8sxnb5veprs5nawaenvhb2n` |
+| Size question calls `size_equipment`, no guessing | `test_9701m8sxnbv3ff2v0j0a58f8q5tj` |
+
+Run them with `agents_run_tests` after any change to the prompt or the model.
 
 ## Still to do
 
-1. The first `agents_create` call timed out. Run `agents_list` with search
-   "MCE Quote" before creating, so there is never a second agent.
-2. Create the agent, or keep the existing one:
-   - name "MCE Quote Assistant", the voice above, language `en`;
-   - the first message and the prompt below.
-3. Run `agents_list_llms`. Then call `agents_update_prompt_settings` with:
-   - the fastest model that handles tool calls well (a flash or haiku class model);
-   - `temperature` 0;
-   - the four `tool_ids` above;
-   - `timezone` America/Chicago.
-4. Get the test link with `agents_get_link`. The client tools only run inside the
-   app, so the real test is the mic button.
-5. Optional:
-   - set transcript retention in the privacy settings;
-   - add tests: a dealer asks for cost and is refused; a size question calls
-     `size_equipment` rather than guessing a number.
+1. Set `ELEVENLABS_AGENT_ID` in `deploy/.env`.
+2. Optional: set transcript retention in the privacy settings.
 
 ## First message
 
