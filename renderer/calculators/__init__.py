@@ -842,6 +842,7 @@ def run(key, form):
     if not result.get("error"):
         result.setdefault("calculator", calc["label"])
         result["key"] = key
+        _vendor.budgetary_pass(result.get("lines"), result.get("options"))
     return result
 
 

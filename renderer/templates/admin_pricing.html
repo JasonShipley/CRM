@@ -1,0 +1,67 @@
+{% extends "_shell.html" %}
+{% block title %}Pricing — MCE Quoting{% endblock %}
+{% block body %}
+<h1>Pricing</h1>
+<p class="lede">Vendor quotes on file, newest first. A quote saved to the Drive
+  <b>Vendor Quotes</b> folder is read every weekday morning, and an airlock, cyclone
+  or fan prices the next quote straight away. Every line priced from a vendor quote
+  says <i>budgetary</i> on the proposal. A quote more than {{ "%.0f"|format(hold_above * 100) }}%
+  away from today's price, or with no readable price, waits here for you.
+  Dealers never see this page.</p>
+
+{% if message %}<div class="note ok" style="margin-top:14px">{{ message }}</div>{% endif %}
+{% if error %}<div class="note err" style="margin-top:14px">{{ error }}</div>{% endif %}
+
+{% set held = quotes|selectattr("status", "equalto", "held")|list %}
+{% if held %}
+<div class="bar"><span class="t">{{ held|length }} waiting for you</span></div>
+<div class="card scroll-x" style="padding:0">
+<table>
+  <tr><th>Vendor</th><th>Model</th><th>Quote</th><th class="num">Today</th>
+      <th class="num">Quoted</th><th>Why it waits</th><th></th></tr>
+  {% for q in held %}
+  <tr>
+    <td>{{ q.vendor }}</td><td><b>{{ q.model }}</b> <span class="muted">{{ q.family }}</span></td>
+    <td>{% if q.driveLink %}<a href="{{ q.driveLink }}" target="_blank" rel="noopener">{{ q.quoteNo or "PDF" }}</a>{% else %}{{ q.quoteNo or "—" }}{% endif %}
+        <div class="muted">{{ q.date }}</div></td>
+    <td class="num money">{{ "${:,.2f}".format(q.previous) if q.previous else "—" }}</td>
+    <td class="num money">{{ "${:,.2f}".format(q.offered) if q.offered else "—" }}</td>
+    <td class="muted">{{ q.why }}</td>
+    <td style="white-space:nowrap">
+      <form method="post" style="display:inline">
+        <input type="hidden" name="id" value="{{ q.id }}">
+        {% if q.offered %}<button class="btn btn-sm" name="action" value="applied">Apply</button>{% endif %}
+        <button class="btn btn-ghost btn-sm" name="action" value="rejected">Reject</button>
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+</div>
+{% endif %}
+
+<div class="bar"><span class="t">{{ quotes|length }} quote line{{ "s" if quotes|length != 1 }} on file</span>
+  <span class="hint">fans compare vendor cost; airlocks and cyclones compare MCE's price</span></div>
+<div class="card scroll-x" style="padding:0">
+<table>
+  <tr><th>Filed</th><th>Vendor</th><th>Model</th><th>Quote</th><th class="num">Was</th>
+      <th class="num">Now</th><th>Status</th></tr>
+  {% for q in quotes %}
+  <tr>
+    <td class="muted">{{ (q.addedAt or "")[:10] }}</td>
+    <td>{{ q.vendor }}</td>
+    <td><b>{{ q.model }}</b> <span class="muted">{{ q.family }}</span></td>
+    <td>{% if q.driveLink %}<a href="{{ q.driveLink }}" target="_blank" rel="noopener">{{ q.quoteNo or "PDF" }}</a>{% else %}{{ q.quoteNo or "—" }}{% endif %}
+        <span class="muted">{{ q.date }}</span></td>
+    <td class="num money">{{ "${:,.2f}".format(q.previous) if q.previous else "—" }}</td>
+    <td class="num money">{{ "${:,.2f}".format(q.offered) if q.offered else "—" }}</td>
+    <td><span class="pill {% if q.status in ('held', 'logged') %}prov{% endif %}">{{ q.status }}</span>
+      {% if q.status == "logged" %}<div class="muted" style="font-size:12px">kept for the next model update</div>{% endif %}</td>
+  </tr>
+  {% else %}
+  <tr><td colspan="7" class="muted">Nothing on file yet. Quotes appear here once the
+    Vendor Quotes folder is read.</td></tr>
+  {% endfor %}
+</table>
+</div>
+{% endblock %}

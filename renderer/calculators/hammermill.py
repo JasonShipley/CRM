@@ -322,6 +322,7 @@ def size(f):
                     f"Mating flange must give at least {num(flange_area, 2)} ft² open area",
                     "Complete with drive motor, reducer, guard and approval drawings",
                 ])})
+            _vendor.budgetary(lines[-1])
 
     else:
         warnings.append(f"No price basis on file for {mill['model']}.")

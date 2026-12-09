@@ -3,10 +3,70 @@
 
 Every figure here is transcribed from a real vendor quotation, with its source
 and expiry recorded so a stale basis shows on the proposal instead of quietly
-going out. Update the numbers when a new vendor quote lands; the calculators
-read them from here.
+going out. The calculators read them from here.
+
+Newer quotes override these tables without a code change: the service registers
+a quote source (renderer/vendor_quotes.py, fed from the Drive "Vendor Quotes"
+folder) with set_quote_source(), and airlock(), cyclone_price() and fan_for()
+ask it first. With no source registered, as in the downloadable skill, the
+tables below are the prices.
+
+Every line priced from a vendor basis is budgetary, however recent the quote —
+"we never know when a vendor might change prices" (Jason, 2026-12-09). budgetary()
+is the one place that says so on a line.
 """
 import datetime
+
+# ------------------------------------------------------- newer quotes on file --
+_quote_source = None
+
+
+def set_quote_source(fn):
+    """Register `fn(family, model) -> record or None`, the newest applied vendor
+    quote for that item. A record carries `cost` or `sell`, `date`, `vendor`,
+    `quoteNo` and optionally `description`."""
+    global _quote_source
+    _quote_source = fn
+
+
+def quoted(family, model):
+    """The newest filed quote for this item, or None."""
+    if not _quote_source or not model:
+        return None
+    try:
+        return _quote_source(family, model)
+    except Exception:                       # noqa: BLE001 — never break a quote
+        return None
+
+
+# ------------------------------------------------------------------- budgetary --
+BUDGETARY = "Budgetary price — vendor pricing subject to change"
+
+
+def budgetary(line):
+    """Mark a line priced from a vendor basis as budgetary, with one wording.
+
+    Replaces any older budgetary sentence in its description, so a line never
+    says it twice or two different ways."""
+    desc = [d for d in str(line.get("description") or "").split("\n")
+            if d and not d.startswith("Budgetary price")]
+    desc.append(BUDGETARY)
+    line["description"] = "\n".join(desc)
+    line["budgetPrice"] = True
+    return line
+
+
+def budgetary_pass(*groups):
+    """The last word on what a calculator or a built quote returns: every line or
+    option priced from a vendor basis (already flagged, or carrying any older
+    budgetary sentence) leaves with the one flag and the one wording."""
+    for rows in groups:
+        for row in rows or []:
+            if not isinstance(row, dict):
+                continue
+            desc = str(row.get("description") or "")
+            if row.get("budgetPrice") or "Budgetary price" in desc:
+                budgetary(row)
 
 # ---------------------------------------------------------------- AirPro fans --
 # MCE baghouse model -> the AirPro fan selected for it, from the OEM lineup
@@ -170,10 +230,15 @@ def screw_cost_raw(diameter_in, length_ft):
 
 
 def fan_for(baghouse_model):
-    """(fan, duty, rpm, motor, weight, cost, assumed) or None."""
+    """(fan, duty, rpm, motor, weight, cost, assumed) or None.
+
+    A newer quote filed for the fan model replaces its cost."""
     row = AIRPRO_FANS.get(baghouse_model)
     if not row:
         return None
+    newer = quoted("fan", row[0])
+    if newer and newer.get("cost"):
+        row = (*row[:5], float(newer["cost"]))
     return (*row, baghouse_model in AIRPRO_ASSUMED)
 
 
@@ -394,12 +459,28 @@ def airlock(number=None):
     `number` is what goes on the customer line; `brand` and `source` are internal.
     """
     want = number or AIRLOCK_DEFAULT
-    for brand, model, cost, sell, date, source, desc in AIRLOCK_QUOTES:
-        if model == want:
-            if sell is None and cost is None:
-                return model, None, date, brand, source, desc   # quoted, price not read yet
-            price = sell if sell is not None else buyout_price(cost)
-            return model, price, date, brand, source, desc
+    known = next((q for q in AIRLOCK_QUOTES if q[1] == want), None)
+    newer = quoted("airlock", want)
+    if newer and record_price(newer):
+        desc = known[6] if known else (newer.get("description") or want)
+        return (want, record_price(newer), newer.get("date", ""), newer.get("vendor", ""),
+                f'{newer.get("vendor", "")} {newer.get("quoteNo", "")}'.strip(), desc)
+    if known:
+        brand, model, cost, sell, date, source, desc = known
+        if sell is None and cost is None:
+            return model, None, date, brand, source, desc   # quoted, price not read yet
+        price = sell if sell is not None else buyout_price(cost)
+        return model, price, date, brand, source, desc
+    return None
+
+
+def record_price(rec):
+    """MCE's sell price from a filed quote: its sell price where it has one,
+    otherwise its cost at the buy-out divisor."""
+    if rec.get("sell"):
+        return float(rec["sell"])
+    if rec.get("cost"):
+        return buyout_price(float(rec["cost"]))
     return None
 
 
@@ -410,9 +491,14 @@ def cyclone_price(model, weight_lb=None):
     the published shipping weight at CYCLONE_PER_LB, and the basis string says so
     — the caller keeps that out of the customer-facing description.
     """
-    quoted = CYCLONE_QUOTES.get(model)
-    if quoted:
-        price, date, source, note = quoted
+    newer = quoted("cyclone", model)
+    if newer and record_price(newer):
+        return (record_price(newer),
+                f'{newer.get("vendor", "")} {newer.get("quoteNo", "")} '
+                f'({newer.get("date", "")}), filed quote')
+    sold = CYCLONE_QUOTES.get(model)
+    if sold:
+        price, date, source, note = sold
         return price, f"sold price, {source} ({date}) — {note}"
     if weight_lb:
         return (weight_lb * CYCLONE_PER_LB,

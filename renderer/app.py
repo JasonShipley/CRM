@@ -53,6 +53,7 @@ import codes
 from builder import bp as builder_bp
 from crm import bp as crm_bp
 import tokens
+import vendor_quotes
 from voice import bp as voice_bp
 
 ROOT = pathlib.Path(__file__).resolve().parent
@@ -105,7 +106,9 @@ TOKEN_ENDPOINTS = {"builder.api_interpret", "builder.api_calc", "builder.api_pri
                    "builder.api_create", "builder.api_update", "builder.quote_pdf",
                    "builder.quote_view",
                    # a holder manages their own tokens without asking anyone
-                   "api_token_list", "api_token_revoke"}
+                   "api_token_list", "api_token_revoke",
+                   # the price-book updater files what it read from the Drive folder
+                   "api_vendor_quotes"}
 # Endpoints anyone may reach — the token self-service flow has to work before you
 # hold a token. Both still gate on the work-email domain (tokens.py), and confirm
 # needs a code that was mailed to that address.
@@ -382,6 +385,47 @@ def admin_users():
     return render_template("admin_users.html", nav="admin",
                            users=accounts.listing(), message=message, error=error), (
                                400 if error else 200)
+
+
+@app.route("/api/pricing/vendor-quotes", methods=["GET", "POST"])
+def api_vendor_quotes():
+    """The vendor quotes on file (GET), or file new ones (POST, one item or a
+    list under "items"). Staff only: a session or a work-address token, never a
+    dealer. See vendor_quotes.py for what applies at once and what is held."""
+    if request.method == "GET":
+        return jsonify({"quotes": vendor_quotes.listing(500),
+                        "driveFileIds": vendor_quotes.drive_ids()})
+    body = request.get_json(silent=True) or {}
+    items = body.get("items") if isinstance(body.get("items"), list) else [body]
+    filed, refused = [], []
+    for item in items:
+        try:
+            filed.append(vendor_quotes.add(item if isinstance(item, dict) else {},
+                                           by=g.user["email"]))
+        except vendor_quotes.Refused as e:
+            refused.append({"item": item, "error": str(e)})
+    status = 200 if filed or not refused else 400
+    return jsonify({"filed": filed, "refused": refused}), status
+
+
+@app.route("/admin/pricing", methods=["GET", "POST"])
+def admin_pricing():
+    """Vendor quotes on file, newest first; apply or reject the held ones.
+    Staff only (not in DEALER_ENDPOINTS)."""
+    message = error = None
+    if request.method == "POST":
+        try:
+            rec = vendor_quotes.set_status(request.form.get("id"),
+                                           request.form.get("action"), by=g.user["email"])
+            message = (f"{rec['vendor']} {rec['model']} "
+                       + ("now prices new quotes." if rec["status"] == "applied"
+                          else "rejected — it will not price anything."))
+        except vendor_quotes.Refused as e:
+            error = str(e)
+    return render_template("admin_pricing.html", nav="pricing",
+                           quotes=vendor_quotes.listing(300),
+                           hold_above=vendor_quotes.HOLD_ABOVE,
+                           message=message, error=error), (400 if error else 200)
 
 
 @app.route("/tools")

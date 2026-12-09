@@ -229,6 +229,7 @@ def size(f):
                           "description": "\n".join([
                               desc, "Mounts under the dust filter or cyclone hopper",
                               "Budgetary price — firm on receipt of a current vendor quote"])})
+            _vendor.budgetary(lines[-1])
             total += price
             warnings.append(
                 f"Airlock priced as {brand} {number} from {source} ({date}) at MCE's "
@@ -259,6 +260,7 @@ def size(f):
                 lines.append({"name": f'Ductwork — {pkg["diameter"]}" dia', "quantity": 1,
                               "unitPrice": pkg["total"], "budgetPrice": True,
                               "description": "\n".join(desc)})
+                _vendor.budgetary(lines[-1])
                 total += pkg["total"]
                 warnings[:0] = pkg["questions"]
                 warnings.append(f'Ductwork priced from {pkg["basis"]}.')

@@ -172,6 +172,7 @@ def _size_only(job, issued, open_items, delivery_weeks):
         "validity": render_ctx.VALIDITY,
         "fob": render_ctx.FOB,
     }
+    _vendor.budgetary_pass(quote["lines"], quote["options"], quote["netItems"])
     return quote
 
 
@@ -920,6 +921,7 @@ def build(job, today=None, delivery_weeks=None):
         "sizing": sizing,
         "sourceRequest": None,
     }
+    _vendor.budgetary_pass(quote["lines"], quote["options"], quote["netItems"])
     return quote
 
 

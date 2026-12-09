@@ -203,6 +203,7 @@ def size(f):
                 f"Sized for {_fmt.num(rate)} lb/h at {_fmt.locale(bulk)} lb/ft³ and "
                 f"{_fmt.fixed(fill * 100, 0)}% pocket fill",
                 "Budgetary price — firm on receipt of a current vendor quote"])})
+        _vendor.budgetary(lines[-1])
     else:
         lines.append({
             "name": "Rotary Airlock — size and price TBD", "quantity": 1,

@@ -230,6 +230,8 @@ def size(f):
     if price:
         outputs.append({"label": "Cyclone price", "value": f"${price:,.0f}"})
     outputs.append({"label": "Series basis", "value": note})
+    if price:
+        _vendor.budgetary(lines[0])
     return {"calculator": "Cyclone", "outputs": outputs, "warnings": warnings,
             "lines": lines, "total": round(price or 0.0, 2), "formula": formula,
             "priceBasis": price_basis,

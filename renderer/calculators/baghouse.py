@@ -145,6 +145,7 @@ def size(f):
             "name": f'{kind} — MCE {mce["model"]}', "quantity": 1,
             "unitPrice": round(bh_price, 2), "budgetPrice": True,
             "description": "\n".join(notes)})
+        _vendor.budgetary(lines[-1])
         total += bh_price
 
         # The fan is selected against the baghouse, not sized independently:
@@ -181,6 +182,7 @@ def size(f):
             lines.append({"name": f"Fan — {model} with outlet damper",
                           "quantity": 1, "unitPrice": round(price, 2),
                           "sku": model, "description": "\n".join(notes)})
+            _vendor.budgetary(lines[-1])
             total += price
     else:
         limit = f" at {len_filter} ft bags" if len_filter != "any" else ""
