@@ -49,6 +49,9 @@
   @media (max-width: 600px) {
     #mce-voice { right: 8px; left: 8px; width: auto; bottom: calc(88px + env(safe-area-inset-bottom)); }
     #mce-voice-btn { right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); }
+    /* on a phone the save bar wraps to two rows: sit above it, not on the total */
+    body:has(.savebar) #mce-voice-btn { bottom: calc(132px + env(safe-area-inset-bottom)); }
+    body:has(.savebar) #mce-voice { bottom: calc(202px + env(safe-area-inset-bottom)); }
   }
 </style>
 <button id="mce-voice-btn" type="button" title="Talk to the MCE quote assistant"

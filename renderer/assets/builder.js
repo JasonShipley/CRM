@@ -57,17 +57,22 @@ function renderLines() {
     const tr = document.createElement("tr");
     if (l.needsPrice) tr.className = "needsprice";
     tr.innerHTML = `
-      <td class="dragcell">${i + 1}</td>
-      <td>
-        <input class="nm" type="text" data-f="name" value="">
-        <textarea data-f="description" rows="2"></textarea>
+      <td class="dragcell"><span class="lno">Line </span>${i + 1}</td>
+      <td class="item">
+        <input class="nm" type="text" data-f="name" value="" aria-label="Item">
+        <textarea data-f="description" rows="2" aria-label="Description"></textarea>
       </td>
-      <td><input type="text" data-f="sku" value=""></td>
-      <td class="num"><input type="number" step="1" min="0" data-f="quantity"></td>
-      <td class="num"><input type="number" step="0.01" data-f="unitPrice"></td>
-      <td class="num"><input type="number" step="0.1" min="0" max="100" data-f="discountPercent"></td>
-      <td class="num"><input type="number" step="0.01" data-f="amount" placeholder="auto"></td>
-      <td><button type="button" class="rm" title="Remove line">&times;</button></td>`;
+      <td data-label="SKU"><input type="text" data-f="sku" value="" aria-label="SKU"></td>
+      <td class="num" data-label="Qty"><input type="number" step="1" min="0"
+        inputmode="numeric" data-f="quantity" aria-label="Quantity"></td>
+      <td class="num" data-label="Unit price"><input type="number" step="0.01"
+        inputmode="decimal" data-f="unitPrice" aria-label="Unit price"></td>
+      <td class="num" data-label="Disc %"><input type="number" step="0.1" min="0" max="100"
+        inputmode="decimal" data-f="discountPercent" aria-label="Discount percent"></td>
+      <td class="num total" data-label="Line total"><input type="number" step="0.01"
+        inputmode="decimal" data-f="amount" placeholder="auto" aria-label="Line total"></td>
+      <td class="rmcell"><button type="button" class="rm" title="Remove line"
+        aria-label="Remove line ${i + 1}">&times;<span class="rmtext"> Remove</span></button></td>`;
 
     // set values as properties, never through innerHTML, so a customer name with
     // a quote character or an angle bracket can't break the row
@@ -97,10 +102,15 @@ function renderLines() {
 
 function recalc() {
   let subtotal = 0, discount = 0;
-  lines.forEach((l) => {
+  const rows = $$("#lines-body tr");
+  lines.forEach((l, i) => {
     const { total, perUnitDiscount } = lineTotal(l);
     subtotal += total;
     discount += perUnitDiscount * (parseFloat(l.quantity) || 0);
+    // a blank Line total shows what it works out to, so each line's price is
+    // visible without adding it up (and on a phone, without scrolling)
+    const amt = rows[i] && rows[i].querySelector('[data-f="amount"]');
+    if (amt) amt.placeholder = total ? usd(total) : "auto";
   });
   const override = $("#q-amount").value;
   const grand = String(override).trim() !== "" ? parseFloat(override) || 0 : subtotal;

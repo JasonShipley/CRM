@@ -107,6 +107,10 @@
   input:focus, select:focus, textarea:focus { outline: 2px solid var(--orange);
     outline-offset: -1px; border-color: var(--orange); }
   textarea { resize: vertical; min-height: 78px; }
+  /* iOS zooms the page into any field under 16px when it is tapped */
+  @media (max-width: 640px) {
+    input, select, textarea { font-size: 16px !important; }
+  }
   input[type=number] { font-variant-numeric: tabular-nums; }
   .check { flex-direction: row; align-items: center; gap: 9px; }
   .check input { width: 17px; height: 17px; accent-color: var(--orange); }

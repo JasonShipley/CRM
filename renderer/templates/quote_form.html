@@ -307,6 +307,38 @@
   .rm { border: 0; background: none; color: var(--ink-soft); font-size: 17px;
     cursor: pointer; padding: 4px 7px; border-radius: 2px; }
   .rm:hover { background: #fdf1f1; color: var(--err); }
+  #lines .lno, #lines .rmtext { display: none; }
+
+  /* ---- on a phone each line is a card: name and description full width, the
+     numbers two to a row with their labels, nothing off the side of the screen ---- */
+  @media (max-width: 640px) {
+    #lines thead { display: none; }
+    #lines, #lines tbody { display: block; }
+    #lines tr { display: grid; grid-template-columns: 1fr 1fr; column-gap: 10px;
+      row-gap: 8px; padding: 12px; border-bottom: 6px solid var(--page); }
+    #lines td { display: block; padding: 0; border: 0; min-width: 0; text-align: left; }
+    #lines td.dragcell { grid-column: 1; grid-row: 1; align-self: center; padding: 0;
+      text-align: left; color: var(--ink-soft); font-family: "Oswald", sans-serif;
+      font-size: 12px; letter-spacing: .09em; text-transform: uppercase; }
+    #lines .lno { display: inline; }
+    #lines td.rmcell { grid-column: 2; grid-row: 1; justify-self: end; }
+    #lines td.item { grid-column: 1 / -1; }
+    #lines td.total { grid-column: 1 / -1; }
+    #lines td[data-label]::before { content: attr(data-label); display: block;
+      font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+      color: var(--ink-soft); margin-bottom: 3px; }
+    #lines input, #lines textarea { border-color: var(--rule); background: #fff;
+      min-height: 44px; padding: 9px 10px; }
+    #lines textarea { margin-top: 8px; min-height: 64px; color: var(--ink); }
+    #lines .num input { text-align: left; }
+    #lines td.total input { font-weight: 700; }
+    #lines td.total input::placeholder { color: var(--ink); opacity: .8; }
+    .rm { min-height: 44px; padding: 0 12px; font-size: 14px; color: var(--err);
+      border: 1px solid #f0caca; background: #fff; }
+    #lines .rmtext { display: inline; font-family: "Oswald", sans-serif; font-size: 12px;
+      letter-spacing: .08em; text-transform: uppercase; }
+    #add-line { min-height: 44px; padding: 0 16px; }
+  }
 
   .savebar { position: sticky; bottom: 0; margin: 22px -20px 0;
     padding: 12px 20px calc(12px + env(safe-area-inset-bottom));
