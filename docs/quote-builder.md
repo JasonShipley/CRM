@@ -506,18 +506,14 @@ banner saying how to add it, until it is dismissed.
 **Icons** are in `assets/icons/`, drawn from the favicon mark by
 `python3 renderer/assets/icons/make_icons.py`. Re-run it if the mark changes.
 
-### Later: the App Store
+### The App Store app
 
-The same app can be wrapped for the App Store when it is worth it. Nothing above
-is thrown away.
-1. **Enroll MCE in the Apple Developer Program** as an organization ($99 a year).
-   This needs a D-U-N-S number and can take a week or two, so start it first.
-2. Wrap the site with Capacitor, pointing at quotes.usemce.com, and build it in
-   Xcode on MCE's Mac.
-3. Hand it out through TestFlight first. Then use an **Unlisted** App Store app,
-   or an Apple Business Manager custom app, which suits dealers.
-4. Add something a website can't do, such as notifications when a quote is
-   opened or saved. Apple turns down apps that are only a website (guideline 4.2).
+`ios-app/` wraps this same site for the App Store (Capacitor 9, bundle ID
+`com.usemce.quotes`). The site recognises the app by `MCEQuotesApp` in its user
+agent and behaves exactly as it does for the Home Screen app. MCE's Apple
+Developer enrollment was submitted on 2026-12-09 (ID XD5YM2W94R). Building on the
+Mac, TestFlight and what dealers need before Apple review are all in
+**`docs/iphone-app-store.md`**.
 
 ## One pricing basis
 

@@ -1,0 +1,16 @@
+{
+  "appId": "com.usemce.quotes",
+  "appName": "MCE Quotes",
+  "webDir": "www",
+  "backgroundColor": "#111111",
+  "server": {
+    "url": "https://quotes.usemce.com",
+    "errorPath": "offline.html"
+  },
+  "ios": {
+    "appendUserAgent": " MCEQuotesApp",
+    "contentInset": "never",
+    "limitsNavigationsToAppBoundDomains": true,
+    "backgroundColor": "#111111"
+  }
+}

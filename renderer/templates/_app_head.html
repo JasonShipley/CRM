@@ -10,11 +10,12 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="theme-color" content="#111111">
 <script>
-  /* Launched from the Home Screen: no browser bar, so the pages add their own way
-     back and the install banner stays away. */
+  /* Launched from the Home Screen, or inside the App Store app: no browser bar,
+     so the pages add their own way back and the install banner stays away. */
   (function () {
     var standalone = window.navigator.standalone === true ||
-      (window.matchMedia && matchMedia("(display-mode: standalone)").matches);
+      (window.matchMedia && matchMedia("(display-mode: standalone)").matches) ||
+      /MCEQuotesApp/.test(navigator.userAgent);  // the App Store app (ios-app/)
     if (standalone) document.documentElement.classList.add("standalone");
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", function () {

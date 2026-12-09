@@ -105,6 +105,8 @@ def main():
 
     # 2. every page carries what iOS needs -----------------------------------
     login = anon.get("/login").get_data(as_text=True)
+    check("the App Store app is treated like the Home Screen app",
+          "MCEQuotesApp" in login and 'classList.add("standalone")' in login)
     for bit in APP_HEAD:
         check(f"sign-in page carries {bit}", bit in login)
 
