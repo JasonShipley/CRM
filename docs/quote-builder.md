@@ -246,6 +246,13 @@ writing these into Twenty later is a mapping job, not a rewrite.
 
 ## Vendor cost bases
 
+**New vendor quotes now update prices by themselves.** People's email sweeps
+save quotes to the Drive *Vendor Quotes* folder, and the weekday updater files
+them in the app. Airlocks, cyclones and fans then price from the newest quote,
+ahead of the tables below. Every vendor-priced line is budgetary. See
+**`docs/vendor-quotes.md`** for how it works, and **Pricing** (`/admin/pricing`)
+for what is on file. The tables below are the starting point and the fallback.
+
 ### Where each price comes from
 
 | Item | Basis | Source |
